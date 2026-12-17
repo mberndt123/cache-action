@@ -286,6 +286,7 @@ async function run(): Promise<void> {
   const ignoreJobAsPartCacheKey = readExtraBoolean('ignoreJob')
   const ignoreMatrixAsPartCacheKey = readExtraBoolean('ignoreMatrix')
   const ignoreAmmonite = readExtraBoolean('ignoreAmmonite')
+  const ignoreMill = readExtraBoolean('ignoreMill')
   const disableFallback = readExtraBoolean('disableFallback')
 
   const job = ignoreJobAsPartCacheKey ? '' : readExtraKeys('job')
@@ -381,7 +382,9 @@ async function run(): Promise<void> {
     )
   }
 
-  if (hasMillFiles) {
+  if (ignoreMill) {
+    core.info('ignoreMill is set — skipping Mill cache.')
+  } else if (hasMillFiles) {
     await restoreMillCache(
       millGlobs.concat(extraFiles),
       job,

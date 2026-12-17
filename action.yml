@@ -114,6 +114,12 @@ inputs:
       Set to 'true' to leave the matrix values out of the cache keys, so that the instances of a
       matrix job share their caches.
     default: 'false'
+  ignoreMill:
+    required: false
+    description: >
+      Set 'true' to skip saving and restoring the Mill cache,
+      regardless of whether the repository contains a Mill build.
+    default: 'false'
   disableFallback:
     required: false
     description: >

@@ -148,6 +148,7 @@ All inputs are optional.
 | [`matrix`](#matrix) | `${{ toJson(matrix) }}` | Matrix values, hashed in the cache keys |
 | [`ignoreJob`](#ignorejob) | `false` | Leave the job name out of the cache keys |
 | [`ignoreMatrix`](#ignorematrix) | `false` | Leave the matrix values out of the cache keys |
+| [`ignoreMill`](#ignoremill) | `false` | Don't save and restore the Mill cache |
 | [`disableFallback`](#disablefallback) | `false` | Only restore caches whose key matches exactly |
 | [`cacheMode`](#cachemode) | | Restrict cache access for this step (`read`, `write`, `write-only`, `none`) |
 
@@ -261,6 +262,13 @@ Default: `false`
 
 Set to `true` to leave the matrix values out of the cache keys, so that the instances of a matrix
 job share their caches.
+
+### `ignoreMill`
+
+Default: `false`
+
+Set to `true` to skip saving and restoring the Mill cache (`~/.cache/mill`), for example when it's
+cached separately. The coursier cache is still saved and restored.
 
 ### `disableFallback`
 
